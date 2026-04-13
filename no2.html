@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bg-music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Think again 😏</h1>
+
+  <p>
+  baby jaan i will also get you flowers 🌹<br>
+  and you will always be my baby jaan ❤️
+  </p>
+
+  <button onclick="go('yes.html')">Okay Yes ❤️</button>
+  <button onclick="go('no3.html')">Nope 😅</button>
+</div>
+
+<script>
+const music = document.getElementById("bg-music");
+
+window.onload = function () {
+  if (localStorage.getItem("isPlaying") === "true") {
+    music.currentTime = localStorage.getItem("musicTime") || 0;
+    music.play();
+  }
+};
+
+function go(page) {
+  localStorage.setItem("musicTime", music.currentTime);
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>
